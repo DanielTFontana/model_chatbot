@@ -2,7 +2,7 @@ import { ContextWindow } from "./contextWindow.ts";
 import { MessageRepository } from "./messageRepository.ts";
 import type { Message } from "./types.ts";
 import { generateWitchCritique } from "./utils/generateWithCritique.ts";
-import { summarizeHistory } from "./utils/summarizwHistory.ts";
+import { summarizeHistory } from "./utils/summarizeHistory.ts";
 import * as crypto from "node:crypto";
 
 const windowId = process.argv[2] || crypto.randomUUID();
@@ -98,7 +98,7 @@ await chatWithPersona("juridico", "qual dos jogadores tem mais gols?");
 
 console.log(
   "histórico de mensagens:\n-------------------------------",
-  await summarizeHistory(contextWindow),
+  await summarizeHistory(contextWindow.getMessages()),
 );
 
 console.log("sessão finalizada com id", windowId);

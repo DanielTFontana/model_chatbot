@@ -9,18 +9,18 @@ export class ContextWindow {
   }
 
   addUserMessage(content: string) {
-    const message = {role: "user", content}
-    this.history.push(message as Message);
+    const message: Message = { role: "user", content };
+    this.history.push(message);
     this.slidingWindow();
-    return message
+    return message;
   }
 
   addAssistantMessage(content: string) {
-    const message = {role: "assistant", content}
-    this.history.push(message as Message);
+    const message: Message = { role: "assistant", content };
+    this.history.push(message);
     this.slidingWindow();
     // com isso, adiciona a mensagem e já remove a anterior, não precisa ler tudo para depois remover
-    return message
+    return message;
   }
 
   restore(role: Message["role"], content: string) {

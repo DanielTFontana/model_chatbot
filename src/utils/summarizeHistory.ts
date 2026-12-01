@@ -1,9 +1,8 @@
 import { openai } from "../clients/openai.ts";
-import { ContextWindow } from "../contextWindow.ts";
-import { generateWitchCritique } from "./generateWithCritique.ts";
+import type { Message } from "../types.ts";
 
 export async function summarizeHistory(
-  contextWindow: ContextWindow,
+  messages: Message[],
 ): Promise<string> {
   const systemPrompt = `Você [e um assistente especializado em resumir conversas.
     Analise o histórico de mensagens e forneça um resumo conciso, destacando os principais
@@ -16,7 +15,7 @@ export async function summarizeHistory(
     model: "gpt-6.1-sol",
     messages: [
       { role: "system", content: systemPrompt },
-      ...contextWindow.getMessages(),
+      ...messages
     ],
   });
   return response.choices[0].message?.content ?? "";
