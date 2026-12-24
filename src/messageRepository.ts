@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
-import type { IRepository, Message } from "./types.ts";
+import type { Message } from "./types.ts";
 
-export class MessageRepository implements IRepository<Message> {
+export class MessageRepository {
   private db: DatabaseSync;
 
   constructor() {
